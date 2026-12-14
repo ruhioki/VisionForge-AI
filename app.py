@@ -11,9 +11,54 @@ from PIL import Image
 
 st.set_page_config(page_title="VisionForge AI", page_icon="🔎", layout="wide")
 
-st.title("VisionForge AI")
-st.caption("An interactive computer-vision workbench powered by OpenCV.")
-st.write("Upload an image, choose an operation, adjust its parameters, and download the result.")
+st.markdown("""
+<style>
+:root { color-scheme: dark; }
+.stApp {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(84, 111, 255, .13), transparent 34%),
+    radial-gradient(ellipse at 92% 4%, rgba(92, 225, 211, .09), transparent 28%),
+    #080b12;
+}
+.block-container { max-width: 1440px; padding-top: 2.1rem; padding-bottom: 3rem; }
+[data-testid="stHeader"] { background: rgba(8, 11, 18, .72); }
+.vf-hero {
+  position: relative; overflow: hidden; padding: 2rem 2.1rem; margin: .3rem 0 1.6rem;
+  border: 1px solid rgba(149, 167, 206, .19); border-radius: 24px;
+  background: linear-gradient(125deg, rgba(23, 33, 54, .96), rgba(13, 18, 30, .94));
+  box-shadow: 0 24px 70px rgba(0,0,0,.22);
+}
+.vf-hero:after {
+  content: ""; position: absolute; width: 300px; height: 300px; right: -95px; top: -170px;
+  border-radius: 50%; background: rgba(103, 167, 255, .17); filter: blur(24px);
+  animation: vf-drift 8s ease-in-out infinite alternate; pointer-events: none;
+}
+.vf-kicker { color: #78e5d7; font-size: .72rem; letter-spacing: .19em; font-weight: 800; text-transform: uppercase; }
+.vf-title { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 760; line-height: 1.02; letter-spacing: -.065em; margin: .7rem 0; color: #f4f7ff; }
+.vf-title span { color: #91b8ff; }
+.vf-copy { max-width: 720px; color: #a9b5cc; font-size: 1rem; line-height: 1.7; margin: 0; }
+div[data-testid="stFileUploader"], div[data-testid="stSelectbox"], div[data-testid="stSlider"] { border-radius: 14px; }
+div[data-testid="stFileUploader"] section { border: 1px dashed rgba(120, 165, 235, .42); border-radius: 16px; background: rgba(18, 28, 46, .5); }
+div[data-testid="stButton"] > button, div[data-testid="stDownloadButton"] > button {
+  border-radius: 11px; border: 1px solid rgba(145,184,255,.35); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+div[data-testid="stButton"] > button:hover, div[data-testid="stDownloadButton"] > button:hover {
+  transform: translateY(-1px); border-color: #91b8ff; box-shadow: 0 8px 26px rgba(75,130,225,.12);
+}
+div[data-testid="stImage"] img { border-radius: 14px; }
+div[data-testid="stExpander"] { border: 1px solid rgba(149,167,206,.18); border-radius: 14px; background: rgba(16,22,35,.5); }
+div[data-testid="stAlert"] { border-radius: 12px; }
+hr { border-color: rgba(149,167,206,.15); }
+@keyframes vf-drift { from { transform: translate3d(0,0,0) scale(.95); } to { transform: translate3d(-24px,20px,0) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { *, *:before, *:after { animation: none !important; transition: none !important; } }
+@media (max-width: 640px) { .block-container { padding: 1rem .8rem 2rem; } .vf-hero { padding: 1.35rem; border-radius: 18px; } }
+</style>
+<div class="vf-hero">
+  <div class="vf-kicker">Computer vision studio · OpenCV</div>
+  <div class="vf-title">VisionForge <span>AI</span></div>
+  <p class="vf-copy">Explore the pixels. Understand the patterns. Upload an image, tune a classical vision operation, compare the result, and export a clean PNG. Processing runs in this app session.</p>
+</div>
+""", unsafe_allow_html=True)
 
 uploaded = st.file_uploader("Choose an image", type=["png", "jpg", "jpeg", "bmp", "webp"])
 

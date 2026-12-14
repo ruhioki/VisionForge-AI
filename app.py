@@ -56,7 +56,10 @@ hr { border-color: rgba(149,167,206,.15); }
 <div class="vf-hero">
   <div class="vf-kicker">Computer vision studio · OpenCV</div>
   <div class="vf-title">VisionForge <span>AI</span></div>
-  <p class="vf-copy">Explore the pixels. Understand the patterns. Upload an image, tune a classical vision operation, compare the result, and export a clean PNG. Processing runs in this app session.</p>
+  <p class="vf-copy">
+    Explore the pixels. Understand the patterns. Upload an image, tune a classical vision operation,
+    compare the result, and export a clean PNG. Processing runs in this app session.
+  </p>
 </div>
 """, unsafe_allow_html=True)
 

@@ -120,3 +120,19 @@ def test_histogram_validates_canvas_dimensions(sample_image, tmp_path):
 
     with pytest.raises(ValueError, match="at least"):
         save_histogram(sample_image, tmp_path / "small.png", width=100)
+
+
+def test_load_corrupted_image_raises_helpful_error(tmp_path):
+    corrupted = tmp_path / "corrupted.png"
+    corrupted.write_bytes(b"this is not a valid image")
+
+    with pytest.raises(ValueError, match="Could not read image"):
+        load_image(corrupted)
+
+
+def test_detect_edges_accepts_boundary_thresholds(sample_image, tmp_path):
+    output = detect_edges(sample_image, tmp_path / "boundary-edges.png", low=0, high=255)
+
+    result = cv2.imread(str(output), cv2.IMREAD_GRAYSCALE)
+    assert result is not None
+    assert result.shape == (80, 100)

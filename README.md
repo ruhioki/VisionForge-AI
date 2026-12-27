@@ -48,7 +48,7 @@ A Supabase-backed owner control center lets the authorized GitHub owner edit hom
 
 A lightweight browser-based companion is available in `web-app/`. It performs grayscale conversion, Sobel-gradient edge detection, blur, sharpening, thresholding, histogram display, quick presets, image-size details, processing-time feedback, and separate original/result PNG downloads directly in your browser. It does not upload selected images.
 
-Try the hosted version (after GitHub Pages deployment completes): https://ruhioki.github.io/VisionForge-AI/
+Try the hosted version (after GitHub Pages deployment completes): https://ruhiok.github.io/VisionForge-AI/
 
 You can also run it locally by opening `web-app/index.html` in a modern browser. For offline/PWA installation, use the hosted HTTPS version; service workers do not run from a local `file://` URL. On Android, open the hosted page in Chrome and choose the browser menu's **Add to Home screen** option if available.
 
@@ -67,7 +67,7 @@ python -m streamlit run app.py
 
 The app runs locally by default. To publish it publicly, deploy it to a Streamlit-compatible host and review that host's privacy settings first.
 
-For an evaluation-ready walkthrough, test checklist, and questions for technical reviewers, see [the industry review brief](docs/industry-review.md). Feedback is being requested publicly in [issue #25](https://github.com/ruhioki/VisionForge-AI/issues/25); no external review is claimed until a reviewer responds.
+For an evaluation-ready walkthrough, test checklist, and questions for technical reviewers, see [the industry review brief](docs/industry-review.md). Feedback is being requested publicly in [issue #25](https://github.com/ruhiok/VisionForge-AI/issues/25); no external review is claimed until a reviewer responds.
 
 ## Requirements
 
@@ -371,6 +371,6 @@ GitHub Actions runs Ruff linting, the test suite, and a package-build smoke test
 
 ## About
 
-**Mohamed | [@ruhioki](https://github.com/ruhioki)**
+**Mohamed | [@ruhiok](https://github.com/ruhiok)**
 
 I'm an Artificial Intelligence and Data Science student interested in AI engineering, GPU technology, performance optimization, and software development. VisionForge AI is a hands-on project for learning computer vision by building and testing real tools.

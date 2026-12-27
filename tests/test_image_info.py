@@ -122,7 +122,6 @@ def test_histogram_validates_canvas_dimensions(sample_image, tmp_path):
         save_histogram(sample_image, tmp_path / "small.png", width=100)
 
 
-
 def test_load_corrupted_image_raises_helpful_error(tmp_path):
     corrupted = tmp_path / "corrupted.png"
     corrupted.write_bytes(b"this is not a valid image")
